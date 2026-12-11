@@ -1,51 +1,47 @@
 {
   "heading": "About me",
   "show_intro": true,
-  "intro": "I'm a researcher working at the intersection of artificial intelligence and real-world applications. This is placeholder text — replace it from the admin panel with a short introduction about your work, your institution and what you are focusing on.",
+  "intro": "I’m Saba Famil Feizi, a computer engineering graduate of Sharif University of Technology — International Campus. My interests span deep learning, natural language processing, information retrieval, and machine learning for science. My undergraduate thesis focused on peptide–HLA binding prediction, and my industry internships covered Persian question answering, image retrieval, and computer vision. I’m currently applying to MSc and PhD programs in machine learning and related fields.",
   "show_publications": true,
-  "publications": "To see my latest publications and preprints, check out my [Google Scholar page.](https://scholar.google.com/)",
+  "publications": "Feizi, S. F., & Ghahramani, S. A. G. (2026). **Peptide-HLA Binding Prediction Using Mixture of Multimodal Experts and Siamese Neural Networks.** *Proceedings of the 2026 16th International Conference on Computer and Knowledge Engineering (ICCKE)*, IEEE. Accepted for oral presentation; in press.",
   "show_news": true,
   "news_heading": "News & Announcements",
   "news": [
     {
       "visible": true,
-      "text": "Placeholder announcement: a paper was accepted at an upcoming conference. [Read the paper](https://example.com/)"
+      "text": "**2026** · First-author paper accepted for oral presentation at IEEE ICCKE 2026."
     },
     {
       "visible": true,
-      "text": "Placeholder announcement: I started a new research collaboration."
-    },
-    {
-      "visible": true,
-      "text": "Placeholder announcement: I gave a talk about my recent work at a workshop."
+      "text": "**Feb 2026** · Completed my B.Sc. in Computer Engineering at Sharif University of Technology — International Campus."
     }
   ],
   "show_nutshell": true,
-  "nutshell_heading": "In a Nutshell: What I'm doing",
+  "nutshell_heading": "Research Interests",
   "nutshell": [
     {
       "visible": true,
-      "icon": "flask-outline",
-      "title": "Research Area One",
-      "text": "A short description of a current research project. Links are supported, for example [the project page](https://example.com/)."
-    },
-    {
-      "visible": true,
       "icon": "analytics-outline",
-      "title": "Research Area Two",
-      "text": "A short description of another project, the methods involved and the people you are working with."
+      "title": "Machine Learning & Deep Learning",
+      "text": "Representation and metric learning, multimodal models, and adaptive architectures such as mixtures of experts."
     },
     {
       "visible": true,
-      "icon": "git-network-outline",
-      "title": "Research Area Three",
-      "text": "A short description of a collaboration or side project that you want visitors to know about."
+      "icon": "chatbubbles-outline",
+      "title": "Natural Language Processing & Generative AI",
+      "text": "Persian question answering, multilingual large language models, and evaluating generated answers and when models should abstain."
     },
     {
       "visible": true,
-      "icon": "school-outline",
-      "title": "Teaching & Mentoring",
-      "text": "A short description of teaching, supervision or outreach activities."
+      "icon": "search-outline",
+      "title": "Information Retrieval & RAG",
+      "text": "Hybrid keyword and vector retrieval, ranking, and retrieval-augmented generation with verifiable citations."
+    },
+    {
+      "visible": true,
+      "icon": "flask-outline",
+      "title": "Machine Learning for Science",
+      "text": "Machine learning and deep learning for bioinformatics and medical research. My work includes peptide–HLA binding prediction and a project on glioma grade classification."
     }
   ]
 }

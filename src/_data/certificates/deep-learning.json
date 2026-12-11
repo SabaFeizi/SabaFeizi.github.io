@@ -1,13 +1,13 @@
 {
   "title": "Deep Learning",
   "issuer": "Resana Association",
-  "category": "Artificial Intelligence",
+  "category": "AI & Machine Learning",
   "issue_date": "",
   "expiry_date": "",
   "credential_id": "",
   "verify_url": "",
   "image": "/assets/uploads/cert-resana-deep-learning.png",
   "description": "",
-  "order": 90,
+  "order": 30,
   "visible": true
 }

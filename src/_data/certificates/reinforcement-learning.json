@@ -1,13 +1,13 @@
 {
   "title": "Reinforcement Learning",
   "issuer": "Resana Association",
-  "category": "Artificial Intelligence",
+  "category": "AI & Machine Learning",
   "issue_date": "",
   "expiry_date": "",
   "credential_id": "",
   "verify_url": "",
   "image": "/assets/uploads/cert-resana-reinforcement-learning.png",
   "description": "",
-  "order": 80,
+  "order": 20,
   "visible": true
 }

@@ -2,7 +2,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const TABS = ["about", "resume", "certificates", "blog"];
+const TABS = ["about", "resume", "experience", "projects", "publications", "service", "teaching", "certificates", "blog", "contact"];
 
 async function openTab(page, id) {
   await page.goto(`/#${id}`);

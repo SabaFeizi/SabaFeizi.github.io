@@ -1,13 +1,13 @@
 {
   "title": "CompTIA Network+",
   "issuer": "K. N. Toosi University of Technology",
-  "category": "Networking",
+  "category": "Networking & IoT",
   "issue_date": "",
   "expiry_date": "",
   "credential_id": "",
   "verify_url": "",
   "image": "/assets/uploads/cert-comptia-network-plus.png",
   "description": "",
-  "order": 30,
+  "order": 160,
   "visible": true
 }

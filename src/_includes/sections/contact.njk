@@ -1,0 +1,35 @@
+<article class="contact" data-page="contact" aria-labelledby="contact-title">
+  <header>
+    <h2 class="h2 article-title" id="contact-title" tabindex="-1">Contact</h2>
+  </header>
+
+  <p class="contact-intro">Get in touch about research, graduate study, or collaboration.</p>
+
+  <ul class="contact-cards" aria-label="Contact links">
+    {% if (site.show_email | isOn) and site.email %}
+    <li class="contact-card">
+      <div class="icon-box">{% icon "mail-outline" %}</div>
+      <div class="contact-card-body">
+        <h3 class="h4">Email</h3>
+        <a href="mailto:{{ site.email }}" data-contact-value>{{ site.email }}</a>
+
+      </div>
+      <button class="contact-copy" type="button" data-copy-contact aria-label="Copy email address" title="Copy email address">{% icon "copy-outline" %}</button>
+    </li>
+    {% endif %}
+    {% if site.show_socials | isOn %}
+    {% for social in site.socials | shown %}
+    <li class="contact-card">
+      <div class="icon-box">{% icon social.icon %}</div>
+      <div class="contact-card-body">
+        <h3 class="h4">{{ social.label }}</h3>
+        <a href="{{ social.url | safeUrl }}" target="_blank" rel="noopener noreferrer me" data-contact-value aria-label="{{ social.label }} profile">{{ social.url | replace("https://", "") }}</a>
+      </div>
+      <button class="contact-copy" type="button" data-copy-contact aria-label="Copy {{ social.label }} link" title="Copy {{ social.label }} link" data-copy-value="{{ social.url | safeUrl }}">{% icon "copy-outline" %}</button>
+    </li>
+    {% endfor %}
+    {% endif %}
+  </ul>
+  <p class="contact-status" role="status" data-copy-status></p>
+
+</article>

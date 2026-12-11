@@ -8,12 +8,21 @@ test.describe("tabs and hash routing", () => {
     await page.goto("/");
     expect(await activeTab(page)).toBe("about");
 
-    for (const id of ["resume", "certificates", "blog", "about"]) {
+    for (const id of ["resume", "publications", "certificates", "blog", "contact", "about"]) {
       await page.locator(`[data-nav-link="${id}"]`).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       expect(await activeTab(page)).toBe(id);
       await expect(page.locator(`[data-nav-link="${id}"]`)).toHaveAttribute("aria-current", "page");
       await expect(page.locator("article[data-page]:not(.active)").first()).toBeHidden();
+    }
+
+    for (const id of ["experience", "projects", "teaching", "service"]) {
+      const cv = page.locator('[data-nav-link="resume"]');
+      await cv.click();
+      await page.locator(`article[data-page="resume"] [data-section-link="${id}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`#${id}$`));
+      expect(await activeTab(page)).toBe(id);
+      await expect(cv).toHaveAttribute("aria-current", "location");
     }
   });
 
@@ -22,7 +31,7 @@ test.describe("tabs and hash routing", () => {
     const base = await page.title();
     await page.locator('[data-nav-link="resume"]').click();
     await expect(page.locator('article[data-page="resume"] .article-title')).toBeFocused();
-    await expect(page).toHaveTitle(`Resume — ${base}`);
+    await expect(page).toHaveTitle(`CV — ${base}`);
 
     await page.goBack();
     await expect(page.locator('article[data-page="about"] .article-title')).toBeFocused();
@@ -147,11 +156,10 @@ test.describe("certificates", () => {
 });
 
 test.describe("blog", () => {
-  test("external posts link out, written posts open their own page", async ({ page }) => {
+  test("blog posts open their own pages and a reading note links to its original source", async ({ page }) => {
     await page.goto("/#blog");
     const links = page.locator(".blog-post-item > a");
     const hrefs = await links.evaluateAll((els) => els.map((a) => a.getAttribute("href")));
-    expect(hrefs.some((h) => /^https?:\/\//.test(h))).toBe(true);
     const internal = hrefs.find((h) => h.startsWith("/blog/"));
     expect(internal).toBeTruthy();
 
@@ -160,6 +168,8 @@ test.describe("blog", () => {
     await expect(page.locator(".post-body")).not.toBeEmpty();
     await expect(page.locator('[data-nav-link="blog"]')).toHaveAttribute("aria-current", "true");
 
+    await page.goto("/blog/how-llms-work/");
+    await expect(page.locator('.post-body a[href^="https://medium.com/"]')).toBeVisible();
     await page.locator(".back-link").click();
     await expect(page).toHaveURL(/\/#blog$/);
     await expect.poll(() => activeTab(page)).toBe("blog");

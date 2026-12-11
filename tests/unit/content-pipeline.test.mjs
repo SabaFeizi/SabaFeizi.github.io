@@ -133,7 +133,7 @@ test("the build fails (non-zero exit, no output) when content is invalid", (t) =
   assert.equal(existsSync(path.join(dir, "_out/index.html")), false);
 });
 
-test("all four tabs are built when switched on, and hidden ones are dropped", (t) => {
+test("all academic sections are built and disabled optional tabs are dropped", (t) => {
   const pages = (html) => [...html.matchAll(/<article[^>]*data-page="([a-z]+)"/g)].map((m) => m[1]);
   const navs = (html) => [...html.matchAll(/data-nav-link="([a-z]+)"/g)].map((m) => m[1]);
 
@@ -143,8 +143,8 @@ test("all four tabs are built when switched on, and hidden ones are dropped", (t
   let res = build(dir);
   assert.equal(res.status, 0, res.stderr);
   let html = readFileSync(path.join(dir, "_out/index.html"), "utf8");
-  assert.deepEqual(pages(html), ["about", "resume", "certificates", "blog"]);
-  assert.deepEqual(navs(html), ["about", "resume", "certificates", "blog"]);
+  assert.deepEqual(pages(html), ["about", "resume", "certificates", "blog", "contact", "experience", "projects", "service", "teaching", "publications"]);
+  assert.deepEqual(navs(html), ["about", "resume", "publications", "certificates", "blog", "contact"]);
   assert.match(html, /data-dialog-open=/, "certificate cards are rendered");
   assert.match(html, /class="blog-post-item"/, "blog cards are rendered");
 
@@ -152,8 +152,8 @@ test("all four tabs are built when switched on, and hidden ones are dropped", (t
   res = build(dir);
   assert.equal(res.status, 0, res.stderr);
   html = readFileSync(path.join(dir, "_out/index.html"), "utf8");
-  assert.deepEqual(pages(html), ["about", "resume"]);
-  assert.deepEqual(navs(html), ["about", "resume"]);
+  assert.deepEqual(pages(html), ["about", "resume", "contact", "experience", "projects", "service", "teaching", "publications"]);
+  assert.deepEqual(navs(html), ["about", "resume", "publications", "contact"]);
 });
 
 test("Markdown cannot inject HTML or script into the built page", (t) => {

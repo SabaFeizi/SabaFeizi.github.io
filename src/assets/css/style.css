@@ -1033,7 +1033,18 @@ ul.regular-list li::before {
   margin-bottom: 20px;
 }
 
-/* gradient button (vCard contact-form button) */
+.contact-intro {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+}
+
+
+
+.contact-form input,
+
+
+
+/* gradient button */
 
 .form-btn {
   position: relative;

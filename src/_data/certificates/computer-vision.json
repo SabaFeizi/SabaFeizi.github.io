@@ -1,13 +1,13 @@
 {
   "title": "Computer Vision",
   "issuer": "Resana Association",
-  "category": "Artificial Intelligence",
+  "category": "AI & Machine Learning",
   "issue_date": "",
   "expiry_date": "",
   "credential_id": "",
   "verify_url": "",
   "image": "/assets/uploads/cert-resana-computer-vision.png",
   "description": "",
-  "order": 70,
+  "order": 40,
   "visible": true
 }

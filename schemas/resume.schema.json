@@ -44,6 +44,12 @@
                   "type": "string",
                   "maxLength": 100
                 },
+                "institution_logo": {
+                  "$ref": "defs.schema.json#/$defs/optionalUpload"
+                },
+                "institution_name": {
+                  "$ref": "defs.schema.json#/$defs/nonEmpty"
+                },
                 "body": {
                   "type": "string",
                   "maxLength": 5000
@@ -56,6 +62,16 @@
           },
           "visible": {
             "type": "boolean"
+          },
+          "page": {
+            "type": "string",
+            "enum": [
+              "",
+              "experience",
+              "projects",
+              "service",
+              "teaching"
+            ]
           }
         }
       }

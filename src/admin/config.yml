@@ -107,8 +107,9 @@ collections:
             hint: Blocks right-click "Save image", dragging and long-press saving. No website can prevent screenshots.
           - { name: show_email, label: 'Show email', widget: boolean, default: true }
           - name: email
-            label: Email
+            label: Public contact email
             widget: string
+            required: false
             pattern: ['^[^\s@]+@[^\s@]+\.[^\s@]+$', 'Enter a valid email address']
           - { name: show_phone, label: 'Show phone', widget: boolean, default: true }
           - name: phone
@@ -157,7 +158,7 @@ collections:
             widget: object
             hint: Switch whole tabs on or off. The About tab is always shown.
             fields:
-              - { name: resume, label: Show the Resume tab, widget: boolean, default: true }
+              - { name: resume, label: Show the CV tab, widget: boolean, default: true }
               - { name: certificates, label: Show the Certificates tab, widget: boolean, default: true }
               - { name: blog, label: Show the Blog tab (and blog post pages), widget: boolean, default: true }
           - name: seo
@@ -267,11 +268,11 @@ collections:
                 editor_components: []
 
       - name: resume
-        label: Resume tab
+        label: CV and academic sections
         icon: work_history
         file: src/_data/resume.json
         fields:
-          - { name: heading, label: Heading, widget: string, default: Resume }
+          - { name: heading, label: Heading, widget: string, default: CV }
           - name: sections
             label: Sections
             label_singular: Section
@@ -280,6 +281,15 @@ collections:
             hint: e.g. Education, Experience, Teaching, Service. Drag to reorder.
             fields:
               - { name: title, label: Section title, widget: string }
+              - label: Also show in
+                name: page
+                widget: select
+                required: false
+                options:
+                  - { label: Experience, value: experience }
+                  - { label: Projects, value: projects }
+                  - { label: Service, value: service }
+                  - { label: Teaching, value: teaching }
               - { name: visible, label: Show this section, widget: boolean, default: true }
               - *icon_select
               - name: items
@@ -291,6 +301,8 @@ collections:
                   - { name: title, label: Title, widget: string, hint: 'e.g. "Ph.D. in Artificial Intelligence"' }
                   - { name: visible, label: Show this entry, widget: boolean, default: true }
                   - { name: period, label: Period, widget: string, required: false, hint: 'e.g. "Sep. 2022 — present"' }
+                  - { name: institution_name, label: Institution name, widget: string, required: false }
+                  - { name: institution_logo, label: Institution logo, widget: image, required: false, choose_url: false }
                   - name: body
                     label: Details
                     widget: markdown
@@ -314,7 +326,7 @@ collections:
     fields:
       - { name: title, label: Certificate name, widget: string }
       - { name: issuer, label: Issued by, widget: string }
-      - { name: category, label: Category, widget: string, required: false, hint: 'Used for the filter buttons, e.g. "Machine Learning". Use the same spelling for certificates in the same category.' }
+      - { name: category, label: Category, widget: string, required: false, hint: 'Use an existing filter label when possible (AI & Machine Learning, Data Science, Programming, Networking & IoT, Neuroscience, Research Skills). Blank categories appear under Other.' }
       - { name: issue_date, label: Issue date, widget: datetime, type: date, format: YYYY-MM-DD, required: false }
       - { name: expiry_date, label: Expiry date, widget: datetime, type: date, format: YYYY-MM-DD, required: false }
       - { name: credential_id, label: Credential ID, widget: string, required: false }
@@ -363,6 +375,8 @@ collections:
         hint: If the post lives on another website (Medium, a journal…), paste its address here and leave the text below empty.
         pattern: ['^(https?://\S+)?$', 'Must start with https://']
       - { name: draft, label: Draft (hide from the website), widget: boolean, default: false }
+      - { name: noindex, label: Keep out of search results, widget: boolean, required: false, default: false }
+      - { name: topics, label: Topic hashtags, widget: list, required: false, hint: "Enter each topic without # or spaces, for example HybridSearch." }
       - name: body
         label: Post text
         widget: markdown

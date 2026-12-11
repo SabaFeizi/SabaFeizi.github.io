@@ -22,5 +22,10 @@ layout: layouts/base.njk
   <div class="post-body">
     {{ content | safe }}
   </div>
+  {% if topics and topics.length %}
+  <ul class="post-topics" aria-label="Topics">
+    {% for topic in topics %}<li>#{{ topic }}</li>{% endfor %}
+  </ul>
+  {% endif %}
 
 </article>

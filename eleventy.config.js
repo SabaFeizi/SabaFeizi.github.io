@@ -8,6 +8,14 @@ import path from "node:path";
 const IS_DEV = process.env.ELEVENTY_ENV === "development";
 const ICON_DIR = path.resolve("node_modules/ionicons/dist/svg");
 const UPLOADS_PREFIX = "/assets/uploads/";
+const certificateCategories = [
+  "AI & Machine Learning",
+  "Data Science",
+  "Programming",
+  "Networking & IoT",
+  "Neuroscience",
+  "Research Skills",
+];
 
 // ---------------------------------------------------------------------------
 // Content Security Policy (delivered as <meta>, GitHub Pages cannot set headers)
@@ -166,7 +174,6 @@ export default function (eleventyConfig) {
     "node_modules/@fontsource/poppins/files/poppins-latin-{300,400,500,600}-normal.woff2": "assets/fonts",
     "node_modules/@fontsource/poppins/files/poppins-latin-ext-{300,400,500,600}-normal.woff2": "assets/fonts",
   });
-  eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
 
   // Admin panel: static page + config, and the version-pinned CMS bundle from node_modules
   // (self-hosted so no third-party script runs on the admin origin).
@@ -227,20 +234,25 @@ export default function (eleventyConfig) {
   // Certificates are stored one file per certificate: { slug: {...} } -> sorted array
   eleventyConfig.addFilter("certificateList", (obj) =>
     Object.entries(obj || {})
-      .map(([slug, c]) => ({ slug, ...c }))
+      .map(([slug, c]) => ({ slug, ...c, category: c.category?.trim() || "Other" }))
       .filter((c) => c.visible !== false)
       .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || `${b.issue_date}`.localeCompare(`${a.issue_date}`)),
   );
   // Visibility switches from the admin panel. A missing switch means "shown".
   eleventyConfig.addFilter("isOn", (value) => value !== false);
   eleventyConfig.addFilter("shown", (items) => (items || []).filter((i) => i && i.visible !== false));
-  eleventyConfig.addFilter("categories", (items) => [...new Set(items.map((i) => i.category).filter(Boolean))]);
+  eleventyConfig.addFilter("categories", (items) => {
+    const present = new Set(items.map((item) => item.category));
+    const ordered = certificateCategories.filter((category) => present.delete(category));
+    return [...ordered, ...Array.from(present).sort((a, b) => a.localeCompare(b, "en"))];
+  });
   // Safe JSON for <script type="application/ld+json"> ("<" escaped so "</script>" can't break out)
   eleventyConfig.addFilter("personJsonLd", (site) =>
     JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Person",
       name: site.name,
+      url: site.url,
       jobTitle: (site.title_lines || []).join(" "),
       // Respect the admin panel's show/hide switches here too.
       email: site.email && site.show_email !== false ? `mailto:${site.email}` : undefined,

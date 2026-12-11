@@ -9,3 +9,19 @@ permalink: /
 {% ifAsync tabs.resume | isOn %}{% include "sections/resume.njk" %}{% endif %}
 {% ifAsync tabs.certificates | isOn %}{% include "sections/certificates.njk" %}{% endif %}
 {% ifAsync tabs.blog | isOn %}{% include "sections/blog.njk" %}{% endif %}
+{% include "sections/contact.njk" %}
+{% asyncEach area in [
+  { id: "experience", title: "Experience" },
+  { id: "projects", title: "Projects" },
+  { id: "service", title: "Service" },
+  { id: "teaching", title: "Teaching" }
+] %}
+<article data-page="{{ area.id }}" aria-labelledby="{{ area.id }}-title">
+  <header>
+    <h2 class="h2 article-title" id="{{ area.id }}-title" tabindex="-1">{{ area.title }}</h2>
+  </header>
+  {% set sections = resume.sections | shown %}
+  {% include "partials/timeline.njk" %}
+</article>
+{% endeach %}
+{% include "sections/publications.njk" %}

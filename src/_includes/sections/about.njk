@@ -9,7 +9,16 @@
   {% if showIntro or showPublications %}
   <section class="about-text">
     {% if showIntro %}{{ about.intro | md | safe }}{% endif %}
-    {% if showPublications %}{{ about.publications | md | safe }}{% endif %}
+    <ul class="academic-links" aria-label="Academic highlights">
+      {% if (site.tabs or {}).resume | isOn %}
+      <li><a href="#resume" data-section-link="resume">{% icon "document-text-outline" %} CV</a></li>
+      {% endif %}
+      {% if showPublications %}
+      <li><a href="#publications" data-section-link="publications">{% icon "book-outline" %} Publications</a></li>
+      {% endif %}
+      <li><a href="#experience" data-section-link="experience">{% icon "flask-outline" %} Research experience</a></li>
+      <li><a href="#projects" data-section-link="projects">{% icon "code-slash-outline" %} Projects</a></li>
+    </ul>
   </section>
   {% endif %}
 

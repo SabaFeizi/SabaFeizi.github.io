@@ -1,5 +1,5 @@
 {
-  "heading": "Resume",
+  "heading": "CV",
   "sections": [
     {
       "title": "Education",
@@ -7,41 +7,84 @@
       "icon": "book-outline",
       "items": [
         {
-          "title": "Ph.D. in Artificial Intelligence",
+          "title": "B.Sc. in Computer Engineering",
           "visible": true,
-          "period": "Sep. 2022 — present",
-          "body": "[University Name, Department](https://example.com/)  \nScholarship or award name;  \nUnder the supervision of Prof. Firstname Lastname;  \n**Thesis topic:** A one-sentence description of the thesis topic."
-        },
-        {
-          "title": "Master of Science (M.Sc.) in Computer Science",
-          "visible": true,
-          "period": "Sep. 2020 — Aug. 2022",
-          "body": "[University Name](https://example.com/)  \nGrade: placeholder;  \n**Thesis topic:** A one-sentence description of the master's thesis."
-        },
-        {
-          "title": "Bachelor of Science (B.Sc.)",
-          "visible": true,
-          "period": "Sep. 2016 — Jun. 2020",
-          "body": "[University Name](https://example.com/)  \nGPA: placeholder, honours."
+          "period": "Sep 2021 – Feb 2026",
+          "body": "International Campus, Kish Island, Iran\n\n**GPA:** 16.86/20 (3.43/4.00, WES scale). **Last two years:** 17.99/20 (3.75/4.00).\n\n**Thesis (20/20):** Peptide-HLA Binding Prediction Using Mixture of Multimodal Experts and Siamese Neural Networks. Advisor: Dr. S. AmirAli Gh. Ghahramani.\n\n**Medium of instruction:** English for all courses and the thesis, as certified by the university.\n\n**Selected coursework (grades out of 20)**\n\n**Research-related coursework**  \nDeep Learning (graduate-level) — 19.3/20  \nMachine Learning (graduate-level) — 18.3/20  \nModern Information Retrieval — 20/20  \nArtificial Intelligence — 18.9/20\n\n**Mathematical and computer science foundations**  \nEngineering Statistics — 20/20  \nDiscrete Structures — 20/20  \nAlgorithm Design — 18/20",
+          "institution_logo": "/assets/uploads/sharif-university-mark.png",
+          "institution_name": "Sharif University of Technology"
         }
       ]
     },
     {
-      "title": "Experience",
+      "title": "Research Experience",
       "visible": true,
-      "icon": "briefcase-outline",
+      "icon": "flask-outline",
       "items": [
         {
-          "title": "Research Intern",
+          "title": "Undergraduate Research Assistant",
           "visible": true,
-          "period": "Jun. 2024 — Aug. 2024",
-          "body": "[Company or Lab Name, City, Country](https://example.com/)  \nA short description of what you worked on and what came out of it."
+          "period": "Sep 2025 – Apr 2026",
+          "body": "**Sharif University of Technology — International Campus**, Kish Island, Iran · Advisor: Dr. S. AmirAli Gh. Ghahramani\n\nDeveloped a three-stage mixture of multimodal experts in PyTorch for peptide–HLA binding prediction. On an independent test set of 103,865 unique pairs, the model reached 0.8908 precision, 0.936 ROC-AUC, and 0.938 AUPR across a comparison with 13 baselines. Evaluated 30,050 experimentally verified cancer neoantigen bindings across eight cancer types and measured 88.0% overall sensitivity. The thesis earned 20/20 and resulted in a first-author paper accepted for oral presentation at ICCKE 2026."
+        }
+      ],
+      "page": "experience"
+    },
+    {
+      "title": "Selected Technical Projects",
+      "visible": true,
+      "icon": "code-slash-outline",
+      "items": [
+        {
+          "title": "Dual-Engine Document Search & RAG System",
+          "visible": true,
+          "period": "Modern Information Retrieval · Final Project Design",
+          "body": "Designed the final project as Head Teaching Assistant. The specification combined an inverted index and a dense vector database, with both indexes synchronized for PDF and DOCX ingestion and deletion. It covered TF-IDF with Rocchio feedback, BM25, and citation-grounded RAG, and outlined a search frontend, an admin dashboard, and an evaluation rubric."
         },
         {
-          "title": "Research Assistant",
+          "title": "Gliomas Grading Classification: A Machine Learning Approach",
           "visible": true,
-          "period": "Jan. 2021 — Aug. 2022",
-          "body": "[Institute Name](https://example.com/)  \nA short description of your responsibilities and results."
+          "period": "Fall 2024 · Graduate-level Machine Learning",
+          "body": "Used statistical feature selection on 839 records to identify nine genetic mutation markers. Compared six classifiers in scikit-learn using five-fold cross-validation. L2-regularized logistic regression and AdaBoost both reached 86.9% test accuracy."
+        }
+      ],
+      "page": "projects"
+    },
+    {
+      "title": "GitHub Projects",
+      "visible": true,
+      "icon": "logo-github",
+      "page": "projects",
+      "items": [
+        {
+          "title": "PersianQA Research",
+          "visible": true,
+          "body": "Persian extractive question answering with mmBERT and calibrated abstention.\n\n[View repository on GitHub](https://github.com/SabaFeizi/persianqa-research)"
+        },
+        {
+          "title": "Fashion Attribute Recognition",
+          "visible": true,
+          "body": "Reproducible Colab benchmark for six fashion catalog attributes using MobileNetV2, SigLIP 2 linear probes, and hierarchy-aware decoding.\n\n[View repository on GitHub](https://github.com/SabaFeizi/fashion-attribute-recognition)"
+        },
+        {
+          "title": "Flower Image Similarity",
+          "visible": true,
+          "body": "Flower species verification with ResNet embeddings and center loss on Oxford Flowers 102.\n\n[View repository on GitHub](https://github.com/SabaFeizi/flower-image-similarity)"
+        },
+        {
+          "title": "Glioma Grade Classification Benchmark",
+          "visible": true,
+          "body": "A machine learning benchmark for glioma grade classification with grouped nested validation, staged model tuning, and calibration.\n\n[View repository on GitHub](https://github.com/SabaFeizi/glioma-grade-classification)"
+        },
+        {
+          "title": "Handwritten Digit-String OCR",
+          "visible": true,
+          "body": "Handwritten digit-string OCR on ORAND-CAR, comparing a segmentation CNN with a CNN–BiLSTM–CTC recognizer on 6,710 official test images.\n\n[View repository on GitHub](https://github.com/SabaFeizi/handwritten-digit-string-ocr)"
+        },
+        {
+          "title": "PersianQA ParsBERT and XLM-RoBERTa Benchmark",
+          "visible": true,
+          "body": "Persian extractive question answering transfer benchmark for ParsBERT and XLM-RoBERTa Large.\n\n[View archived repository on GitHub](https://github.com/SabaFeizi/persianqa-parsbert-xlmr)"
         }
       ]
     },
@@ -51,23 +94,107 @@
       "icon": "people-outline",
       "items": [
         {
-          "title": "Teaching Assistant: Course Name",
+          "title": "Head Teaching Assistant",
           "visible": true,
-          "period": "Jan. 2023 — May 2023",
-          "body": "[University Name](https://example.com/)  \nLed weekly tutorials and helped students prepare for exams."
+          "period": "Sep 2024 – Present",
+          "body": "**Sharif University of Technology**, Tehran, Iran\n\nLed teaching assistant teams and coordinated undergraduate course logistics for 300+ students. Designed assignments, programming problem sets, and grading rubrics with instructors.\n\n**Courses:** Artificial Intelligence, Machine Learning, Modern Information Retrieval, Computer Networks, Advanced Programming, Fundamentals of Programming (Python), Engineering Probability & Statistics, Probability Theory & Applications, Discrete Structures, and Information Technology."
+        },
+        {
+          "title": "Teaching Assistant",
+          "visible": true,
+          "period": "Sep 2023 – Present",
+          "body": "**Sharif University of Technology**, Tehran, Iran\n\nHeld weekly problem-solving sessions and office hours, graded assignments, and guided students in Artificial Intelligence, Engineering Statistics & Probability, and Project Management."
+        },
+        {
+          "title": "Machine Learning Teaching Notebooks",
+          "visible": true,
+          "body": "Notebooks provided in the TA class for machine learning (Fall 2026).\n\n[View repository on GitHub](https://github.com/SabaFeizi/Machine-Learning-Fall2026)",
+          "period": "Fall 2026"
+        }
+      ],
+      "page": "teaching"
+    },
+    {
+      "title": "Industry Experience",
+      "visible": true,
+      "icon": "briefcase-outline",
+      "items": [
+        {
+          "title": "AI & Machine Learning Intern, Roshan",
+          "visible": true,
+          "period": "Aug 2025 – Sep 2025",
+          "body": "**Roshan**, Tehran, Iran\n\nTrained a metric-learning image retrieval model with Center Loss on Oxford Flowers-102 and assessed embedding separability through pairwise ROC-AUC evaluation. Fine-tuned ParsBERT and XLM-RoBERTa-Large on PersianQA. Compared classical character segmentation with RNN/CTC for handwritten digit OCR on ORAND-CAR-2014 and trained a multi-label model for five product attributes on 44,000+ fashion images."
+        },
+        {
+          "title": "NLP & LLM Intern, Amnban Fanavari Sharif",
+          "visible": true,
+          "period": "May 2025 – Jun 2025",
+          "body": "**Amnban Fanavari Sharif**, Tehran, Iran · 240 hours\n\nApplied LoRA to XLM-RoBERTa-Large for Persian extractive question answering, training 0.14% of model parameters (788,000) on T4 GPUs. Built a PyTorch and Hugging Face pipeline for 9,000+ PersianQA examples, including sliding-window tokenization, answer-span alignment, and Exact Match and F1 evaluation."
+        }
+      ],
+      "page": "experience"
+    },
+    {
+      "title": "Academic Service",
+      "visible": true,
+      "icon": "people-outline",
+      "page": "service",
+      "items": [
+        {
+          "title": "Course coordination and assessment design",
+          "visible": true,
+          "period": "Sep 2024 – Present",
+          "body": "**Sharif University of Technology**\n\nCoordinated undergraduate teaching-assistant teams and course logistics for 300+ students. Worked with instructors on programming assignments and grading rubrics."
+        },
+        {
+          "title": "Modern Information Retrieval course project",
+          "visible": true,
+          "period": "",
+          "body": "As Head Teaching Assistant, designed the final project brief and evaluation rubric around document indexing, lexical retrieval, and citation-grounded question answering. See the [project write-up](/blog/designing-dual-engine-document-search/)."
         }
       ]
     },
     {
-      "title": "Service",
+      "title": "Technical Skills",
       "visible": true,
-      "icon": "ribbon-outline",
+      "icon": "construct-outline",
       "items": [
         {
-          "title": "Reviewer: Conference or Journal Name",
+          "title": "Programming",
           "visible": true,
-          "period": "2025",
-          "body": "[Venue website](https://example.com/)"
+          "period": "",
+          "body": "Python (proficient). Working knowledge of C++, MATLAB, and SQL, including queries, joins, and relational database design."
+        },
+        {
+          "title": "AI, Machine Learning & Data Science",
+          "visible": true,
+          "period": "",
+          "body": "PyTorch, Hugging Face Transformers and PEFT, scikit-learn, NLP, OpenCV, recommender systems, and Python data analysis."
+        },
+        {
+          "title": "LLMs, Retrieval & Agentic AI",
+          "visible": true,
+          "period": "",
+          "body": "LLM application development, retrieval-augmented generation, prompt engineering, and n8n workflow automation."
+        },
+        {
+          "title": "Systems, Databases & Tools",
+          "visible": true,
+          "period": "",
+          "body": "Linux administration (LPIC-1, Bash), Docker, Git, Microsoft SQL Server (SSMS), backend development fundamentals, and LaTeX."
+        }
+      ]
+    },
+    {
+      "title": "Languages",
+      "visible": true,
+      "icon": "language-outline",
+      "items": [
+        {
+          "title": "Persian, English & German",
+          "visible": true,
+          "period": "",
+          "body": "**Persian:** Native.\n\n**English:** Academic and professional working proficiency. English was the certified medium of instruction for the B.Sc. degree.\n\n**German:** Elementary proficiency."
         }
       ]
     }

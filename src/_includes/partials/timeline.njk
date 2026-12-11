@@ -1,0 +1,31 @@
+  {% asyncEach section in sections %}
+  {%- set entries = section.items | shown %}
+  {% ifAsync entries.length and (not area or section.page == area.id) %}
+  <section class="timeline">
+
+    <div class="title-wrapper">
+      <div class="icon-box">{% icon section.icon or "book-outline" %}</div>
+      <h3 class="h3">{{ section.title }}</h3>
+    </div>
+
+    <ol class="timeline-list">
+      {% asyncEach item in entries %}
+      <li class="timeline-item">
+        <h4 class="h4 timeline-item-title">{{ item.title }}</h4>
+        {% if item.period %}<span>{{ item.period }}</span>{% endif %}
+        <div class="timeline-text">
+          {% ifAsync item.institution_name %}
+          <p class="institution-name">
+            <strong>{{ item.institution_name }}</strong>
+            {% ifAsync item.institution_logo %}{% image item.institution_logo, "", [48], "24px" %}{% endif %}
+          </p>
+          {% endif %}
+          {{ item.body | mdBreaks | safe }}
+        </div>
+      </li>
+      {% endeach %}
+    </ol>
+
+  </section>
+  {% endif %}
+  {% endeach %}

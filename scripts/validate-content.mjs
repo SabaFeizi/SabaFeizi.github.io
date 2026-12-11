@@ -36,7 +36,7 @@ const fail = (file, msg) => errors.push(`${rel(file)}: ${msg}`);
 // ---------------------------------------------------------------------------
 const ALLOWED = [
   /^src\/index\.njk$/,
-  /^src\/robots\.txt$/,
+  /^src\/(robots|sitemap)\.njk$/,
   /^src\/_includes\/(layouts|partials|sections)\/[a-z0-9-]+\.njk$/,
   /^src\/_data\/(site|about|resume)\.json$/,
   /^src\/_data\/certificates\/[^/]+\.json$/,

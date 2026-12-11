@@ -4,28 +4,29 @@
     <h2 class="h2 article-title" id="resume-title" tabindex="-1">{{ resume.heading }}</h2>
   </header>
 
-  {% for section in resume.sections | shown %}
-  {%- set entries = section.items | shown %}
-  {% if entries.length %}
+  <ul class="academic-links" aria-label="Academic sections">
+    <li><a href="#publications" data-section-link="publications">Publications</a></li>
+    <li><a href="#experience" data-section-link="experience">Experience</a></li>
+    <li><a href="#projects" data-section-link="projects">Projects</a></li>
+    <li><a href="#teaching" data-section-link="teaching">Teaching</a></li>
+    <li><a href="#service" data-section-link="service">Service</a></li>
+  </ul>
+
+  {% set cvSections = resume.sections | shown %}
+  {% set sections = cvSections.slice(0, 1) %}
+  {% include "partials/timeline.njk" %}
+
+  {% if (about.show_publications | isOn) and about.publications %}
   <section class="timeline">
-
     <div class="title-wrapper">
-      <div class="icon-box">{% icon section.icon or "book-outline" %}</div>
-      <h3 class="h3">{{ section.title }}</h3>
+      <div class="icon-box">{% icon "document-text-outline" %}</div>
+      <h3 class="h3">Publications</h3>
     </div>
-
-    <ol class="timeline-list">
-      {% for item in entries %}
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">{{ item.title }}</h4>
-        {% if item.period %}<span>{{ item.period }}</span>{% endif %}
-        <div class="timeline-text">{{ item.body | mdBreaks | safe }}</div>
-      </li>
-      {% endfor %}
-    </ol>
-
+    <div class="timeline-text">{{ about.publications | md | safe }}</div>
   </section>
   {% endif %}
-  {% endfor %}
+
+  {% set sections = cvSections.slice(1) %}
+  {% include "partials/timeline.njk" %}
 
 </article>

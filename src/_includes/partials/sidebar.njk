@@ -24,10 +24,23 @@
     </div>
 
     <button type="button" class="info_more-btn" data-sidebar-btn aria-expanded="false" aria-controls="sidebar-more" aria-label="Show contacts">
-      <span class="info_more-label">Show Contacts</span>
-      {% icon "chevron-down" %}
+      {% icon "mail-outline" %}
+      <span class="info_more-label">Contact details</span>
     </button>
 
+  </div>
+
+  <div class="profile-tools" role="group" aria-label="Site tools">
+    <button type="button" class="profile-tool" data-search-open aria-label="Search site" title="Search site (Ctrl+K)" aria-haspopup="dialog" aria-controls="site-search" aria-keyshortcuts="Control+K Meta+K">
+      {% icon "search-outline" %}
+    </button>
+    <button type="button" class="profile-tool theme-cycle" data-theme-cycle aria-label="Theme: Dark. Switch to Night." title="Theme: Dark. Switch to Night.">
+      <span class="theme-symbol" data-theme-symbol="dark">{% icon "moon-outline" %}</span>
+      <span class="theme-symbol" data-theme-symbol="night">{% icon "star-outline" %}</span>
+      <span class="theme-symbol" data-theme-symbol="system">{% icon "desktop-outline" %}</span>
+      <span class="theme-symbol" data-theme-symbol="light">{% icon "sunny-outline" %}</span>
+    </button>
+    <span class="visually-hidden" data-theme-status role="status"></span>
   </div>
 
   <div class="sidebar-info_more" id="sidebar-more">
@@ -41,12 +54,10 @@
     <ul class="contacts-list">
 
       {% if showEmail %}
-      <li class="contact-item">
+      <li class="contact-item sidebar-email">
         <div class="icon-box">{% icon "mail-outline" %}</div>
-        <div class="contact-info">
-          <p class="contact-title">Email</p>
-          <a href="mailto:{{ site.email }}" class="contact-link" title="{{ site.email }}">{{ site.email }}</a>
-        </div>
+        <p class="contact-title">Email</p>
+        <a href="mailto:{{ site.email }}" class="contact-link">{{ site.email }}</a>
       </li>
       {% endif %}
 
@@ -74,10 +85,19 @@
     {% endif %}
 
     {%- set socials = site.socials | shown %}
-    {% if (site.show_socials | isOn) and socials.length %}
+    {%- set showSocials = (site.show_socials | isOn) and socials.length %}
+    {% if showEmail or showSocials %}
     <div class="separator"></div>
 
     <ul class="social-list">
+      {% if showEmail %}
+      <li class="social-item">
+        <a href="mailto:{{ site.email }}" class="social-link" aria-label="Email" title="Email">
+          {% icon "mail-outline" %}
+        </a>
+      </li>
+      {% endif %}
+      {% if showSocials %}
       {% for social in socials %}
       <li class="social-item">
         <a href="{{ social.url | safeUrl }}" class="social-link" aria-label="{{ social.label }}" title="{{ social.label }}" rel="noopener noreferrer me">
@@ -85,6 +105,7 @@
         </a>
       </li>
       {% endfor %}
+      {% endif %}
     </ul>
     {% endif %}
 

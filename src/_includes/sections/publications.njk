@@ -1,0 +1,10 @@
+<article data-page="publications" aria-labelledby="publications-title">
+  <header>
+    <h2 class="h2 article-title" id="publications-title" tabindex="-1">Publications</h2>
+  </header>
+  {% if (about.show_publications | isOn) and about.publications %}
+  <section class="about-text publication-list" aria-label="Research publications">
+    {{ about.publications | md | safe }}
+  </section>
+  {% endif %}
+</article>

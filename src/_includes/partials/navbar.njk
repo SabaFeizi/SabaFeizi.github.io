@@ -3,9 +3,17 @@
 {%- set tabs = site.tabs or {} %}
 {%- set navPages = [
   { id: "about", label: "About", on: true },
-  { id: "resume", label: "Resume", on: tabs.resume | isOn },
+  { id: "resume", label: "CV", on: tabs.resume | isOn },
+  { id: "publications", label: "Publications", on: true },
   { id: "certificates", label: "Certificates", on: tabs.certificates | isOn },
-  { id: "blog", label: "Blog", on: tabs.blog | isOn }
+  { id: "blog", label: "Blog", on: tabs.blog | isOn },
+  { id: "contact", label: "Contact", on: true }
+] %}
+{%- set academicPages = [
+  { id: "experience", label: "Experience", on: true },
+  { id: "projects", label: "Projects", on: true },
+  { id: "service", label: "Service", on: true },
+  { id: "teaching", label: "Teaching", on: true }
 ] %}
 {%- set activeTab = "blog" if title else "about" %}
 <nav class="navbar" aria-label="Sections">
@@ -17,3 +25,22 @@
     {% endif %}{% endfor %}
   </ul>
 </nav>
+<dialog class="site-search" id="site-search" aria-labelledby="site-search-title">
+  <div class="search-header">
+    <h2 class="h3" id="site-search-title">Search the site</h2>
+    <button type="button" data-search-close aria-label="Close search">{% icon "close-outline" %}</button>
+  </div>
+  <label class="visually-hidden" for="site-search-query">Search sections and posts</label>
+  <input type="search" id="site-search-query" placeholder="Search sections and posts" autocomplete="off">
+  <ul class="search-results">
+    {% for p in navPages.concat(academicPages) %}{% if p.on %}
+    <li><a href="{{ '/' if title }}#{{ p.id }}" data-search-section="{{ p.id }}">{{ p.label }}</a></li>
+    {% endif %}{% endfor %}
+    {% if tabs.blog | isOn %}
+    {% for post in collections.blogPosts %}
+    <li><a href="{{ (post.data.external_url | safeUrl) if post.data.external_url else post.url }}">{{ post.data.title }}</a></li>
+    {% endfor %}
+    {% endif %}
+  </ul>
+  <p class="search-empty" role="status" hidden>No matching sections or posts.</p>
+</dialog>
