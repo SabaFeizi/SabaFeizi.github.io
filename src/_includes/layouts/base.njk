@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="{{ csp }}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  {% if page.url == "/" %}<meta name="google-site-verification" content="_KQTsoE_JEQmy4f9OcDkukI0zOG78KK4sMWtxi-9rpA">{% endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- set pageTitle = (title + " — " + site.name) if title else site.seo.title %}
   {%- set pageDescription = excerpt or site.seo.description %}
