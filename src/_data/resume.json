@@ -10,7 +10,7 @@
           "title": "B.Sc. in Computer Engineering",
           "visible": true,
           "period": "Sep 2021 – Feb 2026",
-          "body": "International Campus, Kish Island, Iran\n\n**GPA:** 16.86/20 (3.43/4.00, WES scale). **Last two years:** 17.99/20 (3.75/4.00).\n\n**Thesis (20/20):** Peptide-HLA Binding Prediction Using Mixture of Multimodal Experts and Siamese Neural Networks. Advisor: Dr. S. AmirAli Gh. Ghahramani.\n\n**Medium of instruction:** English for all courses and the thesis, as certified by the university.\n\n**Selected coursework (grades out of 20)**\n\n**Research-related coursework**  \nDeep Learning (graduate-level) — 19.3/20  \nMachine Learning (graduate-level) — 18.3/20  \nModern Information Retrieval — 20/20  \nArtificial Intelligence — 18.9/20\n\n**Mathematical and computer science foundations**  \nEngineering Statistics — 20/20  \nDiscrete Structures — 20/20  \nAlgorithm Design — 18/20",
+          "body": "International Campus, Tehran, Iran\n\n**GPA:** 16.86/20 (3.43/4.00, WES scale). **Last two years:** 17.99/20 (3.75/4.00).\n\n**Thesis (20/20):** Peptide-HLA Binding Prediction Using Mixture of Multimodal Experts and Siamese Neural Networks. Advisor: Dr. S. AmirAli Gh. Ghahramani.\n\n**Medium of instruction:** English for all courses and the thesis, as certified by the university.\n\n**Selected coursework (grades out of 20)**\n\n**Research-related coursework**  \nDeep Learning (graduate-level) — 19.3/20  \nMachine Learning (graduate-level) — 18.3/20  \nModern Information Retrieval — 20/20  \nArtificial Intelligence — 18.9/20\n\n**Mathematical and computer science foundations**  \nEngineering Statistics — 20/20  \nDiscrete Structures — 20/20  \nAlgorithm Design — 18/20",
           "institution_logo": "/assets/uploads/sharif-university-mark.png",
           "institution_name": "Sharif University of Technology"
         }
@@ -25,7 +25,7 @@
           "title": "Undergraduate Research Assistant",
           "visible": true,
           "period": "Sep 2025 – Apr 2026",
-          "body": "**Sharif University of Technology — International Campus**, Kish Island, Iran · Advisor: Dr. S. AmirAli Gh. Ghahramani\n\nDeveloped a three-stage mixture of multimodal experts in PyTorch for peptide–HLA binding prediction. On an independent test set of 103,865 unique pairs, the model reached 0.8908 precision, 0.936 ROC-AUC, and 0.938 AUPR across a comparison with 13 baselines. Evaluated 30,050 experimentally verified cancer neoantigen bindings across eight cancer types and measured 88.0% overall sensitivity. The thesis earned 20/20 and resulted in a first-author paper accepted for oral presentation at ICCKE 2026."
+          "body": "**Sharif University of Technology — International Campus**, Tehran, Iran · Advisor: Dr. S. AmirAli Gh. Ghahramani\n\nDeveloped a three-stage mixture of multimodal experts in PyTorch for peptide–HLA binding prediction. On an independent test set of 103,865 unique pairs, the model reached 0.8908 precision, 0.936 ROC-AUC, and 0.938 AUPR across a comparison with 13 baselines. Evaluated 30,050 experimentally verified cancer neoantigen bindings across eight cancer types and measured 88.0% overall sensitivity. The thesis earned 20/20 and resulted in a first-author paper accepted for oral presentation at ICCKE 2026."
         }
       ],
       "page": "experience"
